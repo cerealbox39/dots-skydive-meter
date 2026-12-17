@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="408" viewBox="0 0 216 102">
+<defs>
+ <linearGradient id="blue" x2="0" y2="1">
+  <stop stop-color="#70e5ff"/><stop offset=".45" stop-color="#0da6ff"/><stop offset="1" stop-color="#0754ce"/>
+ </linearGradient>
+ <linearGradient id="white" x2="0" y2="1">
+  <stop stop-color="white"/><stop offset=".6" stop-color="#f3fbff"/><stop offset="1" stop-color="#96c6f3"/>
+ </linearGradient>
+ <linearGradient id="glass" x2=".75" y2="1">
+  <stop stop-color="#68cbff"/><stop offset=".5" stop-color="#325c99"/><stop offset="1" stop-color="#131532"/>
+ </linearGradient>
+ <g id="wheel">
+  <circle r="10" fill="#25213d"/><circle r="4.4" fill="#c7eaff" stroke-width="2"/>
+ </g>
+</defs>
+<g stroke="#110e28" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M114 66L126 86M163 66L172 85" stroke-width="7"/>
+ <use href="#wheel" x="126" y="86"/><use href="#wheel" x="172" y="85"/>
+ <path fill="url(#white)" d="M18 53L7 23Q5 17 12 17H22Q26 17 30 22L49 42L97 33Q115 26 147 27Q162 27 174 45L189 47Q201 49 199 61Q197 76 153 76H124Q95 76 69 67L23 60Q19 59 18 53Z"/>
+ <path fill="url(#blue)" stroke="none" d="M10 20H23L38 34L15 34ZM21 52Q88 60 197 54L197 61Q112 71 21 56Z"/>
+ <path d="M7 48L40 46Q50 45 46 51L29 58H9Q1 56 7 48Z" fill="url(#blue)" stroke-width="3.5"/>
+ <path d="M96 40Q96 35 101 35H115Q120 35 120 40V70H96Z" fill="#262045" stroke-width="3.5"/>
+ <path d="M102 41H113V62H102Z" fill="#453d66" stroke="none"/>
+ <g fill="url(#glass)" stroke-width="3.5">
+  <rect x="128" y="34" width="16" height="17" rx="4"/>
+  <path d="M151 35Q161 34 173 50H151Z"/>
+ </g>
+ <path d="M117 34L83 23Q66 18 66 12Q66 6 76 6H119Q133 6 146 14L167 27Q172 33 161 34Z" fill="url(#blue)"/>
+ <path d="M77 11H117Q130 11 140 17" fill="none" stroke="#b2f4ff" stroke-width="3"/>
+ <path d="M195 53H206V63H195Z" fill="#292244"/>
+ <path d="M189 47Q200 45 200 57Q200 68 189 67Q184 57 189 47Z" fill="url(#blue)" stroke-width="3"/>
+</g>
+</svg>
