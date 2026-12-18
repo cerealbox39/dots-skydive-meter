@@ -4,20 +4,20 @@ Dots Skydive Meter is a **native macOS menu bar app** that turns your weekly Cod
 
 <p align="center"><img src="docs/demo.gif" width="320" alt="Four Dots parachuting from a blue plane and landing above the Dock"></p>
 
-[**Download the Mac app (v2.2)**](https://github.com/cerealbox39/dots-skydive-meter/actions/runs/50116064446/artifacts/17197957231) · [Watch the demo with sound](docs/demo.mp4)
+[**Download the Mac app (v2.2)**](https://github.com/cerealbox39/dots-skydive-meter/releases/download/v2.2/SkydiveMeter.zip) · [Watch the demo with sound](docs/demo.mp4)
 
 ## Install on your Mac
 
 The prebuilt app runs on **Apple silicon (M1 or newer) with macOS 14 Sonoma or later**. You don't need Xcode to use it. For Intel Macs, see [Build from source](#build-from-source).
 
-1. Sign in to GitHub and click **Download the Mac app** above. You can also open the [verified build](https://github.com/cerealbox39/dots-skydive-meter/actions/runs/50116064446) and click **SkydiveMeter-macOS** under **Artifacts**.
-2. In Finder, unzip `SkydiveMeter-macOS.zip`, then unzip `SkydiveMeter.zip` inside it. Safari may already have unpacked the first ZIP.
+1. Click **Download the Mac app** above. The ZIP is public and downloads without a GitHub account.
+2. In Finder, unzip `SkydiveMeter.zip` to find **Skydive Meter Dots.app**. Safari may already have unpacked it.
 3. Quit any running copy, drag **Skydive Meter Dots.app** into **Applications**, then open it.
 4. Look for **🪂** in the menu bar. The app runs there without a Dock icon or main window.
 
 The app is ad hoc signed and hasn't been notarized by Apple. If macOS blocks the first launch and you trust the download, go to **System Settings → Privacy & Security**, choose **Open Anyway** for Skydive Meter Dots, and confirm.
 
-GitHub Actions downloads expire. If the link has expired, open the [macOS build history](https://github.com/cerealbox39/dots-skydive-meter/actions/workflows/mac.yml) and select a successful run with an available artifact.
+Browse available versions on the [GitHub Releases page](https://github.com/cerealbox39/dots-skydive-meter/releases).
 
 ## Connect Codex
 
