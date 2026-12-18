@@ -1,35 +1,27 @@
 # Dots Skydive Meter
 
-Every percentage point of weekly Codex quota spent sends a Dot skydiving across your Mac desktop. After the fourth landing, the plane flies off and the crew waits for the next flight.
+Dots Skydive Meter is a **native macOS menu bar app** that turns your weekly Codex usage into a skydiving animation. Every percentage point of weekly Codex quota spent sends a Dot skydiving across your Mac desktop. After the fourth landing, the plane flies off and the crew waits for the next flight.
 
 <p align="center"><img src="docs/demo.gif" width="320" alt="Four Dots parachuting from a blue plane and landing above the Dock"></p>
 
-[Watch the seven-second demo with sound](docs/demo.mp4) · [Download source](https://github.com/cerealbox39/dots-skydive-meter/archive/refs/heads/main.zip)
+[**Download the Mac app (v2.2)**](https://github.com/cerealbox39/dots-skydive-meter/actions/runs/50116064446/artifacts/17197957231) · [Watch the demo with sound](docs/demo.mp4)
 
-## Quick start
+## Install on your Mac
 
-On macOS 14 or later with Xcode 15+ or the corresponding Command Line Tools, run
+The prebuilt app runs on **Apple silicon (M1 or newer) with macOS 14 Sonoma or later**. You don't need Xcode to use it. For Intel Macs, see [Build from source](#build-from-source).
 
-```sh
-git clone https://github.com/cerealbox39/dots-skydive-meter.git
-cd dots-skydive-meter
-bash start-dots.sh
-```
+1. Sign in to GitHub and click **Download the Mac app** above. You can also open the [verified build](https://github.com/cerealbox39/dots-skydive-meter/actions/runs/50116064446) and click **SkydiveMeter-macOS** under **Artifacts**.
+2. In Finder, unzip `SkydiveMeter-macOS.zip`, then unzip `SkydiveMeter.zip` inside it. Safari may already have unpacked the first ZIP.
+3. Quit any running copy, drag **Skydive Meter Dots.app** into **Applications**, then open it.
+4. Look for **🪂** in the menu bar. The app runs there without a Dock icon or main window.
 
-This builds version 2.2 and launches a demo flight. To install in your user Applications folder, quit the running app and run `bash "Install Dots.command"`. The installer backs up an existing Dots installation.
+The app is ad hoc signed and hasn't been notarized by Apple. If macOS blocks the first launch and you trust the download, go to **System Settings → Privacy & Security**, choose **Open Anyway** for Skydive Meter Dots, and confirm.
 
-For live readings, install [Codex CLI](https://github.com/openai/codex), run `codex login` and turn off Demo Mode in the 🪂 menu. You can close Terminal. The app checks your weekly quota in the background.
+GitHub Actions downloads expire. If the link has expired, open the [macOS build history](https://github.com/cerealbox39/dots-skydive-meter/actions/workflows/mac.yml) and select a successful run with an available artifact.
 
-## Build for development
+## Connect Codex
 
-From this directory, run
-
-```sh
-bash build-app.sh
-open "dist/Skydive Meter Dots.app"
-```
-
-For development, open Package.swift in Xcode or use `swift run SkydiveMeter`. The build script signs locally for the build machine. It does not notarize the app. Finder launches use the inherited PATH plus /opt/homebrew/bin, /usr/local/bin and the Codex app's Resources directory. If your CLI is installed elsewhere, launch from a terminal with codex on PATH.
+You can [try a flight](#try-a-flight) in Demo Mode without Codex. For live readings, install the [Codex CLI](https://github.com/openai/codex) and run `codex login` in Terminal if you haven't signed in yet. Turn off **Demo Mode** in the 🪂 menu and choose **Refresh Usage**. You can close Terminal while the app checks your quota in the background.
 
 ## Try a flight
 
@@ -51,6 +43,19 @@ Auto-hide checks mirrored displays, some sharing process/window names and foregr
 Every 25 seconds and on refresh, the app starts a local Codex app-server and requests account/rateLimits/read. It selects the 10,080-minute window. The displayed pool depends on the account and limits returned by Codex. The app also checks the eight most recently modified rollout files in today's and yesterday's ~/.codex/sessions folders each second, reading up to 512 KiB of new data per file. It extracts token_count rate limits locally. It does not read auth files or send session content anywhere.
 
 One percentage point equals 100 feet. Changes are rounded to whole points. A live update can include multiple prompts or none. Impact extrapolates up to six changed readings and can be unreliable during irregular use. Dots starts with the first reading as its baseline. Each subsequent point spent triggers one jump. The quota rail updates immediately, even if several flights are queued. A new week clears queued flights. If refresh fails, check the last-known status in the menu.
+
+## Build from source
+
+For local development or an Intel Mac, use macOS 14 or later and Xcode 15+ or the corresponding Command Line Tools.
+
+```sh
+git clone https://github.com/cerealbox39/dots-skydive-meter.git
+cd dots-skydive-meter
+bash build-app.sh
+open "dist/Skydive Meter Dots.app"
+```
+
+To build and launch a demo instead, run `bash start-dots.sh`. To install in your user Applications folder, quit the app and run `bash "Install Dots.command"`. The installer backs up an existing Dots installation.
 
 ## Verification
 
