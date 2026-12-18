@@ -1,0 +1,24 @@
+name: Publish Dots v2.2
+on:
+  push:
+    branches: [publish-v2.2]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SkydiveMeter-macOS
+          run-id: 50116064446
+          github-token: ${{ github.token }}
+          path: release
+      - name: Verify and publish the built app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          unzip -tq release/SkydiveMeter.zip
+          gh release create v2.2 release/SkydiveMeter.zip --target 86668ba56631747833d75a996d8d79e2a3bb0d58 --title 'Dots Skydive Meter v2.2' --notes-file .github/v2.2-release-notes.md
